@@ -1,0 +1,25 @@
+---
+import { Picture } from 'astro:assets';
+import apagada from '../imagenes/rachelita-luces-apagadas.jpg';
+import encendida from '../imagenes/rachelita-luces-encendidas.jpg';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { negocio } from '../datos/negocio.ts';
+const comun = { formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [480, 720, 1048], sizes: '(min-width: 60rem) 56vw, 100vw', loading: 'eager' as const, quality: 68 };
+---
+<section class="portada" data-luces="si">
+  <div class="portada__foto">
+    <Picture {...comun} src={apagada} alt="Camioneta roja y blanca con persiana y bomper cromados, dentro del taller" fetchpriority="high" />
+    <Picture {...comun} src={encendida} alt="" pictureAttributes={{ class: 'portada__luz' }} />
+  </div>
+  <div class="portada__texto">
+    <h1><span>Entra bus escolar.</span> <span>Sale camioneta.</span></h1>
+    <p>Reconstruimos buses y camionetas en {negocio.municipio}, {negocio.departamento}: corte, mecánica, pintura, trompa, interior y luces.</p>
+    <div class="portada__acciones">
+      <BotonWhatsApp />
+      <button class="interruptor" type="button" role="switch" aria-checked="true" data-interruptor hidden>
+        <span class="interruptor__palanca" aria-hidden="true"></span>
+        Luces
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import Base from '../plantillas/Base.astro';
+import Encabezado from '../componentes/Encabezado.astro';
+import Pie from '../componentes/Pie.astro';
+---
+<Base titulo="Página no encontrada | Reconstructora Antigua Jr." descripcion="Esta página no existe." indexable={false}>
+  <Encabezado />
+  <main id="contenido" class="perdido ancho">
+    <h1>Esta ruta no existe</h1>
+    <p>La dirección está mal escrita o la página ya no está. <a href="/">Vuelve al inicio</a>.</p>
+  </main>
+  <Pie />
+</Base>

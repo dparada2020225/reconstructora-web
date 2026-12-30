@@ -1,0 +1,40 @@
+---
+import { negocio } from '../datos/negocio.ts';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+---
+<section class="ubicacion" id="ubicacion" aria-labelledby="t-ubicacion">
+  <div class="ancho ubicacion__reja">
+    <div>
+      <h2 id="t-ubicacion">Trae tu bus al taller</h2>
+      <p class="ubicacion__lugar">Sobre la carretera entre Ciudad Vieja y Alotenango, {negocio.departamento}.</p>
+      <dl>
+        {negocio.horario.map((h) => <div><dt>{h.dias}</dt><dd>{h.horas}</dd></div>)}
+        <div><dt>Teléfono</dt><dd><a href={`tel:+${negocio.telefono.internacional}`}>{negocio.telefono.visible}</a></dd></div>
+        <div><dt>Correo</dt><dd><a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></dd></div>
+      </dl>
+      <div class="ubicacion__acciones">
+        <BotonWhatsApp clase="boton--negro" />
+        <a class="boton boton--linea" href={negocio.mapa} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+      </div>
+    </div>
+    <figure class="mapa">
+      <a href={negocio.mapa} target="_blank" rel="noopener noreferrer" aria-label="Abrir la ubicación del taller en Google Maps">
+        <svg viewBox="80 60 860 860" role="img" aria-label="Mapa: el taller está junto al desvío de la RN-14 hacia Alotenango">
+          <rect x="80" y="60" width="860" height="860" class="m-fondo" />
+          <g class="m-calle">
+            <path d="M762 258 690 345M780 232l130 90M750 285l150 105M660 390l70 60 90 60M835 215l75 85-60 90M580 578l-10 80-30 100-10 160M500 560l80 18M565 640h150M175 725l235-10M300 565v240M340 870l200 30M155 790l170 120M410 780l130 40" />
+          </g>
+          <path class="m-ruta" d="M940 18 760 240 600 445 548 490 470 520 340 550 230 598 130 640 105 700 100 760 78 820 100 880 140 950" />
+          <path class="m-ruta" d="M575 474 523 541 450 640 400 745 340 870 330 940" />
+          <g class="m-texto">
+            <text x="655" y="330" transform="rotate(-52 655 330)">RN-14 a Ciudad Vieja</text>
+            <text x="225" y="560" transform="rotate(-21 225 560)">RN-14 a Escuintla</text>
+            <text x="395" y="850" transform="rotate(-65 395 850)">A Alotenango</text>
+          </g>
+          <g class="m-pin"><path d="M523 541c-40-52-62-78-62-110a62 62 0 0 1 124 0c0 32-22 58-62 110Z" /><image href="/icono.svg" x="481" y="388" width="84" height="84" /></g>
+        </svg>
+      </a>
+      <figcaption>Mapa hecho con datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© colaboradores de OpenStreetMap</a></figcaption>
+    </figure>
+  </div>
+</section>

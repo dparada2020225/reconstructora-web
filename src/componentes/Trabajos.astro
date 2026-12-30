@@ -1,0 +1,39 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import antes from '../imagenes/bus-escolar-al-llegar.jpg';
+import despues from '../imagenes/trompa-pintada.jpg';
+import { fotos } from '../datos/galeria.ts';
+const formats: ('avif' | 'webp')[] = ['avif', 'webp'];
+const conGrande = await Promise.all(fotos.map(async (f) => ({ ...f, grande: (await getImage({ src: f.imagen, format: 'webp', quality: 80 })).src })));
+---
+<section class="trabajos" id="trabajos" aria-labelledby="t-trabajos">
+  <div class="ancho">
+    <h2 id="t-trabajos">El mismo bus, antes y después</h2>
+    <div class="cambio">
+      <figure class="cambio__antes">
+        <Picture src={antes} formats={formats} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 58vw, 100vw" alt="Bus escolar amarillo International 3800 estacionado" />
+        <figcaption><strong>Antes</strong> Bus escolar International 3800</figcaption>
+      </figure>
+      <figure class="cambio__despues">
+        <Picture src={despues} formats={formats} widths={[480, 800, 1048]} sizes="(min-width: 60rem) 36vw, 88vw" alt="El mismo bus con trompa nueva pintada de blanco, corinto y dorado, visto desde arriba" />
+        <figcaption><strong>Después</strong> Trompa nueva y pintura, listo para persiana y silvines</figcaption>
+      </figure>
+    </div>
+    <h3 class="trabajos__mas">Más trabajos del taller</h3>
+    <ul class="mural">
+      {conGrande.map((f) => (
+        <li class={`mural__${f.id}`}>
+          <a href={f.grande} data-ampliar data-pie={f.pie}>
+            <Picture src={f.imagen} formats={formats} widths={[360, 680, 1000]} sizes="(min-width: 60rem) 33vw, 50vw" alt={f.alt} />
+            <span class="mural__pie">{f.pie}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <dialog class="visor" aria-label="Foto ampliada">
+    <form method="dialog"><button class="visor__cerrar">Cerrar</button></form>
+    <img alt="" />
+    <p></p>
+  </dialog>
+</section>

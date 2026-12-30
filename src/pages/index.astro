@@ -1,0 +1,24 @@
+---
+import Base from '../plantillas/Base.astro';
+import Encabezado from '../componentes/Encabezado.astro';
+import Portada from '../componentes/Portada.astro';
+import Servicios from '../componentes/Servicios.astro';
+import Trabajos from '../componentes/Trabajos.astro';
+import Proceso from '../componentes/Proceso.astro';
+import Taller from '../componentes/Taller.astro';
+import Ubicacion from '../componentes/Ubicacion.astro';
+import Pie from '../componentes/Pie.astro';
+---
+<Base titulo="Reconstrucción de buses y camionetas en Guatemala | Reconstructora Antigua Jr." descripcion="Convertimos buses escolares en camionetas: corte, motor, caja, frenos, pintura, interior, trompa y luces. Taller en Sacatepéquez, Guatemala. Cotiza por WhatsApp.">
+  <Encabezado />
+  <main id="contenido">
+    <Portada />
+    <Servicios />
+    <Trabajos />
+    <Proceso />
+    <Taller />
+    <Ubicacion />
+  </main>
+  <Pie />
+  <script src="../scripts/pagina.ts"></script>
+</Base>

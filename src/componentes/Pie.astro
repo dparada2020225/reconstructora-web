@@ -1,0 +1,17 @@
+---
+import { negocio } from '../datos/negocio.ts';
+---
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie__distribuidora">
+      <h2>Distribuidora Antigua Jr.</h2>
+      {negocio.distribuidora
+        ? <p>Luces para tu camioneta. <a href={negocio.distribuidora}>Entra a la tienda</a></p>
+        : <p>Venta de luces para camionetas. Próximamente.</p>}
+    </div>
+    <div class="pie__base">
+      <img src="/logo-completo-verde.svg" alt="Reconstructora Antigua Jr. El trabajo bien hecho" width="274" height="80" loading="lazy" />
+      <ul>{negocio.redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.nombre}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>

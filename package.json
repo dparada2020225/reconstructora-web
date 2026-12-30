@@ -1,0 +1,35 @@
+{
+  "name": "reconstructora-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "deploy": "npm run build && npm test && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/anybody": "6.0.1",
+    "@fontsource-variable/overpass": "6.0.1",
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "26.6.12",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
+  }
+}

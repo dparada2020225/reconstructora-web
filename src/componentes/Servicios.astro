@@ -1,0 +1,24 @@
+---
+import { servicios } from '../datos/servicios.ts';
+import { enlaceWhatsApp } from '../datos/negocio.ts';
+---
+<section class="servicios" id="servicios" aria-labelledby="t-servicios">
+  <div class="ancho">
+    <div class="servicios__intro">
+      <h2 id="t-servicios">Le entramos a todo el bus</h2>
+      <p>Puedes traerlo para la reconstrucción completa o para un trabajo suelto. Cada bus es distinto, por eso todo se cotiza.</p>
+    </div>
+    <ul class="hoja">
+      {servicios.map((s) => (
+        <li class="hoja__fila">
+          <h3>{s.nombre}</h3>
+          <div>
+            <p class="hoja__resumen">{s.resumen}</p>
+            <ul class="hoja__trabajos">{s.trabajos.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <a class="hoja__cotizar" href={enlaceWhatsApp(`Hola, quiero cotizar un trabajo de ${s.nombre.toLowerCase()} para mi bus.`)} target="_blank" rel="noopener noreferrer">Cotizar<span class="oculto"> {s.nombre.toLowerCase()}</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

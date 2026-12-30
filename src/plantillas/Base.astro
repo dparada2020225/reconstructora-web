@@ -1,0 +1,77 @@
+---
+import '@fontsource-variable/anybody/wdth.css';
+import '@fontsource-variable/overpass/wght.css';
+import '../estilos/global.css';
+import { negocio } from '../datos/negocio.ts';
+import { direccionDelSitio } from '../datos/sitio.ts';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  indexable?: boolean;
+}
+const { titulo, descripcion, indexable = true } = Astro.props;
+const sitio = direccionDelSitio(process.env);
+const canonica = new URL(Astro.url.pathname, sitio.url).href;
+const compartir = new URL('/compartir.jpg', sitio.url).href;
+
+const ficha = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoBodyShop',
+  '@id': `${sitio.url}/#taller`,
+  name: negocio.nombre,
+  slogan: negocio.lema,
+  description: descripcion,
+  url: sitio.url,
+  image: compartir,
+  logo: new URL('/logo-completo-verde.svg', sitio.url).href,
+  telephone: `+${negocio.telefono.internacional}`,
+  email: negocio.correo,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: negocio.municipio,
+    addressRegion: negocio.departamento,
+    addressCountry: 'GT',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: negocio.coordenadas.lat, longitude: negocio.coordenadas.lng },
+  hasMap: negocio.mapa,
+  areaServed: { '@type': 'Country', name: 'Guatemala' },
+  openingHoursSpecification: negocio.horario.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.schema,
+    opens: h.abre,
+    closes: h.cierra,
+  })),
+  sameAs: negocio.redes.map((r) => r.url),
+};
+---
+
+<!doctype html>
+<html lang="es-GT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content={sitio.indexable && indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={compartir} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Camioneta con las luces encendidas y el logo de Reconstructora Antigua Jr." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ficha).replaceAll('<', '\\u003c')} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,9 @@
+---
+import { enlaceWhatsApp, mensajeCotizar } from '../datos/negocio.ts';
+interface Props { mensaje?: string; clase?: string }
+const { mensaje = mensajeCotizar, clase = '' } = Astro.props;
+---
+<a class:list={['boton', clase]} href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 20.5 5 16.2A8.5 8.5 0 1 1 8.3 19.3Z"/><path d="M9 8.8c0 3.4 2.8 6.2 6.2 6.2l.8-1.7-2-1.1-1 .9c-.9-.4-1.7-1.2-2.1-2.1l.9-1-1.1-2z" fill="currentColor" stroke-width="1"/></svg>
+  <slot>Cotiza por WhatsApp</slot>
+</a>

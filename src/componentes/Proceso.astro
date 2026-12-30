@@ -1,0 +1,22 @@
+---
+import { getImage } from 'astro:assets';
+import portada from '../imagenes/video-portada.jpg';
+import { proceso } from '../datos/proceso.ts';
+const poster = await getImage({ src: portada, format: 'webp', width: 560 });
+---
+<section class="proceso" id="proceso" aria-labelledby="t-proceso">
+  <div class="rieles" aria-hidden="true"></div>
+  <div class="ancho proceso__reja">
+    <div class="proceso__video">
+      <h2 id="t-proceso">De bus escolar a camioneta</h2>
+      <video controls preload="none" playsinline width="720" height="1280" poster={poster.src} aria-label="Video animado de 31 segundos, con subtítulos, sobre cómo se transforma un bus">
+        <source src="/de-bus-a-camioneta.mp4" type="video/mp4" />
+      </video>
+      <p>Míralo en 31 segundos</p>
+    </div>
+    <ol class="ruta">
+      {proceso.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}
+    </ol>
+  </div>
+  <div class="rieles" aria-hidden="true"></div>
+</section>

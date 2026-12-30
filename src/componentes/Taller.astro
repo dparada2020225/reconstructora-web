@@ -1,0 +1,19 @@
+---
+import { Picture } from 'astro:assets';
+import archivo from '../imagenes/archivo-taller.jpg';
+import { negocio } from '../datos/negocio.ts';
+---
+<section class="taller" id="taller" aria-labelledby="t-taller">
+  <div class="ancho taller__reja">
+    <figure>
+      <Picture src={archivo} formats={['avif', 'webp']} widths={[480, 968]} sizes="(min-width: 60rem) 52vw, 100vw" alt="Foto antigua de dos camionetas en el taller, con un hombre sentado entre ellas" />
+      <figcaption>Del álbum del taller</figcaption>
+    </figure>
+    <div class="taller__texto">
+      <h2 id="t-taller">Más de 27 años haciendo camionetas</h2>
+      <p>{negocio.nombre} es un taller de familia. Lo dirige {negocio.jefe} y aquí se hace el trabajo completo: se corta, se arma y se pinta.</p>
+      <p>En febrero de 2025, Prensa Libre publicó su explicación de por qué se recortan los buses escolares: las carreteras de Guatemala son más angostas.</p>
+      <p>Nuestros trabajos tienen garantía. Pregúntanos el plazo del tuyo cuando cotices.</p>
+    </div>
+  </div>
+</section>

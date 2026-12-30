@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "reconstructora-web",
+  "compatibility_date": "2026-12-01",
+  // Solo archivos: sin servidor, sin base de datos y sin secretos.
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  // Al comprar el dominio, agregar:
+  // , "routes": [{ "pattern": "reconstructora.antiguajr.com", "custom_domain": true }], "workers_dev": false
+}
