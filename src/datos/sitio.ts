@@ -5,7 +5,7 @@
  * no exista, o mientras sea la dirección temporal de workers.dev, la página le
  * pide a Google que no la indexe: así no se posiciona una dirección que va a cambiar.
  */
-const PROVISIONAL = 'https://reconstructora-web.workers.dev';
+const PROVISIONAL = 'https://reconstructora-web.dparada-2020225.workers.dev';
 
 export interface Sitio {
   readonly url: string;
