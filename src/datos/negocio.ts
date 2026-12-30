@@ -5,7 +5,7 @@ export const negocio = {
   jefe: 'Nelson Parada',
   telefono: { visible: '5331-2311', internacional: '50253312311' },
   correo: 'reconstructora.antigua@gmail.com',
-  // POR CONFIRMAR: según OpenStreetMap el pin cae en Alotenango, junto al límite con Ciudad Vieja.
+  // El taller queda justo en el límite con Alotenango; siempre se presenta como Ciudad Vieja.
   municipio: 'Ciudad Vieja',
   departamento: 'Sacatepéquez',
   coordenadas: { lat: 14.49474, lng: -90.800255 },

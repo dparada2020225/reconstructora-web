@@ -37,7 +37,7 @@ h2 { font-size: clamp(2.1rem, 5.4vw, 4.6rem); font-stretch: 118%; letter-spacing
 
 /* Encabezado */
 .encabezado { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem var(--lado); color: var(--blanco); }
-.encabezado__logo img { width: clamp(9.5rem, 15vw, 12.9rem); }
+.encabezado__logo img { width: clamp(11.5rem, 18vw, 15.5rem); }
 .encabezado nav { display: none; }
 .encabezado ul { display: flex; gap: clamp(1rem, 2.2vw, 2.2rem); }
 .encabezado li a { display: block; padding: .7rem 0; font-weight: 600; font-size: 1.05rem; text-decoration: none; }

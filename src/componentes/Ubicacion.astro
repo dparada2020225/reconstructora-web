@@ -6,7 +6,7 @@ import BotonWhatsApp from './BotonWhatsApp.astro';
   <div class="ancho ubicacion__reja">
     <div>
       <h2 id="t-ubicacion">Trae tu bus al taller</h2>
-      <p class="ubicacion__lugar">Sobre la carretera entre Ciudad Vieja y Alotenango, {negocio.departamento}.</p>
+      <p class="ubicacion__lugar">Estamos en {negocio.municipio}, {negocio.departamento}, camino a Alotenango.</p>
       <dl>
         {negocio.horario.map((h) => <div><dt>{h.dias}</dt><dd>{h.horas}</dd></div>)}
         <div><dt>Teléfono</dt><dd><a href={`tel:+${negocio.telefono.internacional}`}>{negocio.telefono.visible}</a></dd></div>
