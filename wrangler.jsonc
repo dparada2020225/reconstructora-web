@@ -3,7 +3,9 @@
   "name": "reconstructora-web",
   "compatibility_date": "2026-12-01",
   // Solo archivos: sin servidor, sin base de datos y sin secretos.
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
-  // Al comprar el dominio, agregar:
-  // , "routes": [{ "pattern": "reconstructora.antiguajr.com", "custom_domain": true }], "workers_dev": false
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "reconstructora.antiguajr.com", "custom_domain": true }],
+  // La dirección vieja sigue abierta para no romper enlaces ya compartidos; su
+  // canonical apunta al dominio, así que Google solo toma el dominio.
+  "workers_dev": true
 }

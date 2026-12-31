@@ -29,12 +29,7 @@ Las fotos nuevas van con la placa tapada y sin datos EXIF; `npm test` revisa lo 
 2. Build command: `npm run build && npm test`. Deploy command: `npx wrangler deploy`.
 3. Desde ahí, cada push a `main` publica solo si las pruebas pasan.
 
-## Cuando se compre el dominio
+## Dirección
 
-1. Agregar `antiguajr.com` a Cloudflare.
-2. En `wrangler.jsonc`, activar el bloque `routes` y `workers_dev: false`.
-3. En la configuración de build, crear la variable `SITIO_URL=https://reconstructora.antiguajr.com`.
-4. Activar "Always Use HTTPS" en SSL/TLS > Edge Certificates.
-5. Registrar la página en Google Search Console y enviar `/sitemap-index.xml`.
-
-Mientras `SITIO_URL` no exista, la página lleva `noindex` a propósito.
+- La página vive en `https://reconstructora.antiguajr.com`. El dominio `antiguajr.com` está en Cloudflare y la conexión se declara en `routes`, en `wrangler.jsonc`.
+- La dirección que usa la página para Google y para compartir está en `src/datos/sitio.ts`. La variable `SITIO_URL` la reemplaza si hace falta una copia de prueba; con una dirección de `workers.dev` la copia lleva `noindex`.

@@ -52,7 +52,7 @@ describe('seguridad', () => {
 
 describe('Google', () => {
   it('no indexa la dirección temporal, pero sí el dominio', () => {
-    expect(direccionDelSitio({}).indexable).toBe(false);
+    expect(direccionDelSitio({})).toEqual({ url: 'https://reconstructora.antiguajr.com', indexable: true });
     expect(direccionDelSitio({ SITIO_URL: 'https://reconstructora-web.x.workers.dev' }).indexable).toBe(false);
     expect(direccionDelSitio({ SITIO_URL: 'https://reconstructora.antiguajr.com' })).toEqual({ url: 'https://reconstructora.antiguajr.com', indexable: true });
     expect(() => direccionDelSitio({ SITIO_URL: 'http://reconstructora.antiguajr.com' })).toThrow();
