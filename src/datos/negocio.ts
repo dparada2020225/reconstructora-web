@@ -22,8 +22,8 @@ export const negocio = {
     // El usuario de Instagram sí está escrito así ("aatigua").
     { nombre: 'Instagram', url: 'https://www.instagram.com/reconstructoraaatiguajr/' },
   ],
-  // Cuando exista la tienda, poner su dirección aquí y el enlace aparece solo.
-  distribuidora: null as string | null,
+  // Con null, el pie dice "Próximamente" en vez de enlazar.
+  distribuidora: 'https://distribuidora.antiguajr.com/' as string | null,
 } as const;
 
 export function enlaceWhatsApp(mensaje: string): string {
